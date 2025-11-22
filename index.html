@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weather App Demo</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+  body {
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1rem;
+    transition: background 1s ease;
+  }
+
+  .glass-card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 2rem;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    width: 100%;
+    max-width: 400px;
+    padding: 2rem;
+    text-align: center;
+    color: white;
+  }
+
+  .glass-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+  }
+
+  input:focus {
+    outline: none;
+    border-color: #3b82f6;
+  }
+
+  .weather-icon {
+    width: 100px;
+    height: 100px;
+    margin: 0 auto;
+    animation: bounce 1s infinite alternate;
+  }
+
+  @keyframes bounce {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-10px); }
+  }
+
+  /* Weather animations */
+  .sun { color: #FFD93D; animation: rotate 10s linear infinite; }
+  .cloud { color: #E0E0E0; animation: float 4s ease-in-out infinite; }
+  .rain { color: #4DA6FF; animation: rain 1s linear infinite; }
+
+  @keyframes rotate { 0% {transform: rotate(0deg);} 100% {transform: rotate(360deg);} }
+  @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+  @keyframes rain { 0% { transform: translateY(0); } 100% { transform: translateY(20px); } }
+
+</style>
+</head>
+<body class="bg-gradient-to-r from-blue-800 to-blue-600">
+
+<div class="glass-card">
+  <h1 class="text-3xl font-bold mb-6">Weather App Demo</h1>
+
+  <div class="flex mb-4">
+    <input id="cityInput" type="text" placeholder="Enter city (e.g., Karachi)"
+           class="flex-grow p-3 rounded-l-lg bg-gray-900/70 border border-gray-700 placeholder-gray-400" 
+           onkeydown="if(event.key==='Enter') showFakeWeather()">
+    <button id="searchBtn" class="p-3 bg-blue-600 rounded-r-lg font-semibold hover:bg-blue-700 transition"
+            onclick="showFakeWeather()">Search</button>
+  </div>
+
+  <div id="weatherCard" class="hidden mt-4">
+    <div id="weatherIcon" class="weather-icon text-6xl mb-4"></div>
+    <h2 id="cityName" class="text-2xl font-bold mb-2"></h2>
+    <p id="description" class="capitalize mb-2 text-lg"></p>
+    <p class="text-xl">🌡 Temp: <span id="temperature"></span>°C</p>
+    <p class="text-xl">💧 Humidity: <span id="humidity"></span>%</p>
+    <p class="text-xl">💨 Wind: <span id="windSpeed"></span> m/s</p>
+  </div>
+</div>
+
+<script>
+  const weatherCard = document.getElementById('weatherCard');
+  const cityName = document.getElementById('cityName');
+  const weatherIcon = document.getElementById('weatherIcon');
+  const description = document.getElementById('description');
+  const temperature = document.getElementById('temperature');
+  const humidity = document.getElementById('humidity');
+  const windSpeed = document.getElementById('windSpeed');
+  const body = document.body;
+
+  function getRandomInt(min, max) {
+    return Math.floor(Math.random() * (max - min + 1)) + min;
+  }
+
+  function showFakeWeather() {
+    const cityInput = document.getElementById('cityInput').value.trim() || "Your City";
+
+    // Randomly pick a weather type
+    const weatherTypes = ["sunny", "cloudy", "rainy"];
+    const weather = weatherTypes[getRandomInt(0, weatherTypes.length -1)];
+
+    // Fake data
+    const temp = getRandomInt(15, 35);
+    const hum = getRandomInt(40, 90);
+    const wind = (Math.random() * 5 + 1).toFixed(1);
+
+    cityName.textContent = cityInput;
+    temperature.textContent = temp;
+    humidity.textContent = hum;
+    windSpeed.textContent = wind;
+
+    // Update icon and description
+    if(weather === "sunny") {
+      weatherIcon.textContent = "☀️";
+      description.textContent = "Sunny";
+      body.style.background = "linear-gradient(to right, #fcd34d, #fbbf24)";
+    } else if(weather === "cloudy") {
+      weatherIcon.textContent = "☁️";
+      description.textContent = "Cloudy";
+      body.style.background = "linear-gradient(to right, #64748b, #475569)";
+    } else if(weather === "rainy") {
+      weatherIcon.textContent = "🌧️";
+      description.textContent = "Rainy";
+      body.style.background = "linear-gradient(to right, #3b82f6, #1e3a8a)";
+    }
+
+    weatherCard.classList.remove('hidden');
+  }
+
+  // Show default demo weather
+  window.addEventListener('load', showFakeWeather);
+</script>
+
+</body>
+</html>
